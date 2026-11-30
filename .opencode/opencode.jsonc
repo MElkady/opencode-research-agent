@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // load this repository's plugin from source (relative to .opencode/)
+  "plugins": [{ "package": "../" }],
+}
