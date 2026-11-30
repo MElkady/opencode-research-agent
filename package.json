@@ -16,7 +16,11 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "format:staged": "lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mts,cts}": "prettier --write"
   },
   "keywords": [
     "opencode",
@@ -30,6 +34,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.10.1",
     "typescript": "^5.6.0",
     "vitest": "^3.2.0"

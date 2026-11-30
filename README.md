@@ -108,9 +108,12 @@ Enforced by prompts and permissions:
 
 ```sh
 npm install
+git config --local core.hooksPath .githooks
 npm test
 npm run typecheck
 ```
+
+Run the `git config` command once per clone. Before each commit, Prettier formats and re-stages the staged TypeScript changes while preserving unstaged edits.
 
 To load the working copy instead of the published package, point a project's config at the repository:
 
