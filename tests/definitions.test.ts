@@ -44,6 +44,33 @@ describe("buildAgents", () => {
     }
   })
 
+  it("lets only the orchestrator and workers read and write project files", () => {
+    const agents = buildAgents(resolveOptions(undefined), prompts)
+    const byId = Object.fromEntries(agents.map((a) => [a.id, a]))
+
+    for (const id of ["research/orchestrator", "research/worker"]) {
+      expect(byId[id].permissions).toContainEqual({ action: "read", resource: "*", effect: "allow" })
+      expect(byId[id].permissions).toContainEqual({ action: "edit", resource: "*", effect: "allow" })
+    }
+
+    for (const id of ["research/planner", "research/judge"]) {
+      expect(
+        byId[id].permissions.some(
+          (rule) => (rule.action === "read" || rule.action === "edit") && rule.effect === "allow",
+        ),
+      ).toBe(false)
+    }
+  })
+
+  it("does not allow any agent to access external directories", () => {
+    const agents = buildAgents(resolveOptions(undefined), prompts)
+    for (const agent of agents) {
+      expect(agent.permissions.some((rule) => rule.action === "external_directory" && rule.effect === "allow")).toBe(
+        false,
+      )
+    }
+  })
+
   it("lets only the orchestrator ask questions and launch the three children", () => {
     const agents = buildAgents(resolveOptions(undefined), prompts)
     const orchestrator = agents.find((a) => a.id === "research/orchestrator")!

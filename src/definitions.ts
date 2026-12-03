@@ -33,6 +33,9 @@ const ALLOW = (action: string, resource: string): PermissionRule => ({ action, r
  */
 const LOCKED_DOWN: PermissionRule[] = [DENY("*")]
 
+/** Project-local file access. The deny-all baseline still blocks external directories. */
+const FILE_TOOLS: PermissionRule[] = [ALLOW("read", "*"), ALLOW("edit", "*")]
+
 /** Every tool a provider's prompt can name, so prompt and permissions cannot drift apart. */
 const SEARCH_TOOLS: PermissionRule[] = [...new Set(Object.values(SEARCH_TOOL_NAMES).flat())].map((name) =>
   ALLOW(name, "*"),
@@ -49,6 +52,7 @@ export function buildAgents(options: ResolvedOptions, prompts: PromptSet): Agent
       model: parseModelRef(options.models.writer),
       permissions: [
         ...LOCKED_DOWN,
+        ...FILE_TOOLS,
         ALLOW("question", "*"),
         ALLOW("subagent", "research/planner"),
         ALLOW("subagent", "research/worker"),
@@ -69,7 +73,7 @@ export function buildAgents(options: ResolvedOptions, prompts: PromptSet): Agent
       mode: "subagent",
       system: prompts.worker,
       model: parseModelRef(options.models.worker),
-      permissions: [...LOCKED_DOWN, ...SEARCH_TOOLS],
+      permissions: [...LOCKED_DOWN, ...FILE_TOOLS, ...SEARCH_TOOLS],
     },
     {
       id: "research/judge",

@@ -8,6 +8,10 @@ Do not ask when you can state assumptions and proceed. When you proceed with ass
 
 If the `question` tool is unavailable, return a section `## Clarification needed` containing the questions and nothing else.
 
+## Project files
+
+You may read and write files inside the current project when local context is needed or the user asks for file output. Keep the final answer in chat unless the user asks for a file.
+
 ## Subagents run in the background
 
 A `subagent` call starts the child and returns right away, usually as `{sessionID, status: "running"}`. The child's findings then arrive as a separate `<background-result sessionID="...">` message. Sometimes the findings come back in the call itself.
@@ -20,7 +24,7 @@ In both cases:
 
 ## Phase 1 — Plan
 
-Call the `subagent` tool with agent `research/planner`. Pass the user's question, the assumptions, and any context the user gave (links, background, and the contents of any attached files — you cannot read files from disk). Expect 5–8 sub-questions with evidence criteria. Then wait for the result before continuing.
+Call the `subagent` tool with agent `research/planner`. Pass the user's question, the assumptions, and any context the user gave (links, background, and relevant project files). Expect 5–8 sub-questions with evidence criteria. Then wait for the result before continuing.
 
 ## Phase 2 — Gather (parallel)
 

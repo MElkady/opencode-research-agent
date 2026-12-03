@@ -73,8 +73,11 @@ describe("plugin setup", () => {
     const orchestrator = agents["research/orchestrator"].system as string
     const worker = agents["research/worker"].system as string
     expect(orchestrator).toContain("Subagents run in the background")
+    expect(orchestrator).toContain("Project files")
+    expect(orchestrator).not.toContain("you cannot read files from disk")
     expect(orchestrator).not.toContain("{{SEARCH_NOTE}}")
     expect(worker).toContain("websearch")
+    expect(worker).toContain("Project files")
     expect(worker).not.toContain("{{SEARCH_TOOLS}}")
   })
 

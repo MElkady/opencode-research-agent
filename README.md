@@ -2,7 +2,7 @@
 
 Deep research inside [OpenCode](https://opencode.ai): a planner breaks the question down, three workers gather real sources in parallel, and a judge audits the draft before you get an answer.
 
-The answer arrives in chat with footnotes and a `What I could not verify` section. No report files, no invented sources.
+The answer arrives in chat with footnotes and a `What I could not verify` section. Agents can read project files and write output to disk when asked. No invented sources.
 
 ```
 /research how should I prepare for a systems architect interview at <company>
@@ -89,7 +89,7 @@ Enforced by prompts and permissions:
 - Every factual claim carries a footnote URL that a worker actually fetched.
 - Anything unverifiable is listed under `What I could not verify`.
 - One revision round, one audit. No loops.
-- All four agents can only search and read the web. Edits, shell commands, and unrecognised tools are denied outright, so a run never stalls on a permission prompt.
+- The orchestrator and workers can read and write files inside the current project; the planner and judge cannot. Shell commands, external directory access, and unrecognised tools are denied for every agent, so a run never stalls on a permission prompt.
 
 ## Requirements
 
