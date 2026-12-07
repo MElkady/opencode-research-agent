@@ -66,9 +66,11 @@ Any role you leave out inherits the session model. Roles are set per provider/mo
 | -------------------- | -------------------------------------------- | ------------------------------------------------------- |
 | `opencode` (default) | OpenCode's built-in `websearch` + `webfetch` | Configure a search provider in OpenCode if you have not |
 | `tavily`             | Tavily MCP (`search`, `extract`, `research`) | Authenticate once with `/mcps` → `tavily`               |
-| `ddg`                | DuckDuckGo MCP (`search`, `fetch_content`)   | Needs `uvx` on `PATH`                                   |
+| `duckduckgo`         | DuckDuckGo MCP (`search`, `fetch_content`)   | Needs `uvx` on `PATH`                                   |
 
-The plugin adds the MCP server for `tavily` or `ddg` if it is missing. If you already have a server with that name, it is enabled and left untouched.
+The plugin adds the MCP server for `tavily` or `duckduckgo` if it is missing. If you already have a server with that name, it is enabled and left untouched.
+
+> The `ddg` value was renamed to `duckduckgo`; update your config if you used the old name.
 
 If `search_provider` is `opencode` and no built-in search provider is configured, the orchestrator is told to say so rather than inventing sources.
 

@@ -1,4 +1,4 @@
-export type SearchProvider = "opencode" | "tavily" | "ddg"
+export type SearchProvider = "opencode" | "tavily" | "duckduckgo"
 
 export interface ModelRef {
   providerID: string
@@ -13,7 +13,7 @@ export interface ResolvedOptions {
   warnings: string[]
 }
 
-const SEARCH_PROVIDERS: readonly SearchProvider[] = ["opencode", "tavily", "ddg"]
+const SEARCH_PROVIDERS: readonly SearchProvider[] = ["opencode", "tavily", "duckduckgo"]
 const MODEL_ROLES: readonly ModelRole[] = ["planner", "worker", "judge", "writer"]
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

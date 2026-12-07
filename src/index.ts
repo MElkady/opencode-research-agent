@@ -67,7 +67,7 @@ async function searchNote(
     "",
     "This OpenCode install has no built-in websearch provider configured, so the `websearch` tool may be unavailable.",
     "If you cannot gather sources, say so plainly in `What I could not verify` and tell the user to configure a search",
-    "provider, or to set the plugin's `search_provider` option to `tavily` or `ddg`.",
+    "provider, or to set the plugin's `search_provider` option to `tavily` or `duckduckgo`.",
     "",
   ].join("\n")
 }

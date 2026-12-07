@@ -18,25 +18,25 @@ describe("searchSetup", () => {
     expect(setup.toolBlock).toContain("tavily_tavily_search")
   })
 
-  it("registers the ddg local server", () => {
-    const setup = searchSetup("ddg")
-    expect(setup.mcp?.name).toBe("ddg-search")
+  it("registers the duckduckgo local server", () => {
+    const setup = searchSetup("duckduckgo")
+    expect(setup.mcp?.name).toBe("duckduckgo")
     expect(setup.mcp?.config).toMatchObject({
       type: "local",
       command: ["uvx", "duckduckgo-mcp-server"],
       disabled: false,
     })
-    expect(setup.toolBlock).toContain("ddg-search_search")
+    expect(setup.toolBlock).toContain("duckduckgo_search")
   })
 
   it("never instructs Code Mode, which the worker cannot use", () => {
-    for (const provider of ["opencode", "tavily", "ddg"] as const) {
+    for (const provider of ["opencode", "tavily", "duckduckgo"] as const) {
       expect(searchSetup(provider).toolBlock).not.toContain("tools[")
     }
   })
 
   it("names only tools that the provider allowlist covers", () => {
-    for (const provider of ["opencode", "tavily", "ddg"] as const) {
+    for (const provider of ["opencode", "tavily", "duckduckgo"] as const) {
       const block = searchSetup(provider).toolBlock
       for (const name of SEARCH_TOOL_NAMES[provider]) {
         expect(block).toContain(name)

@@ -19,7 +19,7 @@ export interface McpEditorLike {
 export const SEARCH_TOOL_NAMES: Record<SearchProvider, readonly string[]> = {
   opencode: ["websearch", "webfetch"],
   tavily: ["tavily_tavily_search", "tavily_tavily_extract", "tavily_tavily_research", "webfetch"],
-  ddg: ["ddg-search_search", "ddg-search_fetch_content", "webfetch"],
+  duckduckgo: ["duckduckgo_search", "duckduckgo_fetch_content", "webfetch"],
 }
 
 const OPENCODE_TOOLS = `Call these tools directly:
@@ -37,10 +37,10 @@ const TAVILY_TOOLS = `Call Tavily directly. These are plain tools, not Code Mode
 
 If Tavily errors, is out of credits, or returns nothing usable, fall back to \`webfetch\` on URLs you already have and report the gap. Never cite a page you did not fetch.`
 
-const DDG_TOOLS = `Call DuckDuckGo directly. These are plain tools, not Code Mode.
+const DUCKDUCKGO_TOOLS = `Call DuckDuckGo directly. These are plain tools, not Code Mode.
 
-- \`ddg-search_search\` — \`{ "query": "...", "max_results": 10 }\`
-- \`ddg-search_fetch_content\` — \`{ "url": "...", "parse_mode": "main", "max_length": 12000 }\`
+- \`duckduckgo_search\` — \`{ "query": "...", "max_results": 10 }\`
+- \`duckduckgo_fetch_content\` — \`{ "url": "...", "parse_mode": "main", "max_length": 12000 }\`
 
 A \`ref://\` token from a search result can be passed straight to \`fetch_content\`. If the server is unavailable, fall back to \`webfetch\` on URLs you already have and report the gap. Never cite a page you did not fetch.`
 
@@ -53,12 +53,12 @@ const SETUPS: Record<SearchProvider, SearchSetup> = {
     },
     toolBlock: TAVILY_TOOLS,
   },
-  ddg: {
+  duckduckgo: {
     mcp: {
-      name: "ddg-search",
+      name: "duckduckgo",
       config: { type: "local", command: ["uvx", "duckduckgo-mcp-server"], disabled: false },
     },
-    toolBlock: DDG_TOOLS,
+    toolBlock: DUCKDUCKGO_TOOLS,
   },
 }
 
